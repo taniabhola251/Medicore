@@ -1,0 +1,31 @@
+{
+  "name": "medicore-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node database/init.js",
+    "db:seed-demo": "node database/seed-demo.js",
+    "staff:create-admin": "node database/create-admin.js",
+    "auth:verify": "node database/verify-auth.js",
+    "auth:cleanup-test": "node database/cleanup-auth-test.js",
+    "management:verify": "node database/verify-management.js",
+    "appointments:verify": "node database/verify-appointments.js",
+    "records:verify": "node database/verify-records-billing.js",
+    "dashboard:verify": "node database/verify-dashboard.js",
+    "privacy:verify": "node database/verify-five-patients.js"
+  },
+  "dependencies": {
+    "@databricks/sql": "^1.11.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
