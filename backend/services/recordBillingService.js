@@ -25,12 +25,12 @@ async function ensureRecordAccess(user, patientId) {
 export async function listMedicalRecords(user, patientId) {
   await ensureRecordAccess(user, patientId)
   return execute(
-    `SELECT r.record_id, r.patient_id, r.doctor_id, duser.full_name AS doctor_name,
+    `SELECT r.record_id, r.patient_id, r.doctor_id, COALESCE(duser.full_name, 'Former or unavailable doctor') AS doctor_name,
             r.appointment_id, r.diagnosis, r.symptoms, r.prescription, r.treatment_notes,
             r.consultation_date, r.follow_up_date, r.created_at
      FROM MEDICAL_RECORDS r
-     JOIN DOCTORS d ON d.doctor_id = r.doctor_id
-     JOIN USERS duser ON duser.user_id = d.user_id
+     LEFT JOIN DOCTORS d ON d.doctor_id = r.doctor_id
+     LEFT JOIN USERS duser ON duser.user_id = d.user_id
      WHERE r.patient_id = ?
      ORDER BY r.consultation_date DESC, r.created_at DESC`,
     [patientId],

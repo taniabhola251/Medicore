@@ -32,9 +32,10 @@ export async function getPatientStatus(user, patientId) {
   await getPatient(user, patientId)
   const history = await execute(
     `SELECT h.status_id, h.patient_id, h.previous_status, h.new_status, h.updated_at,
-            u.full_name AS updated_by_name, u.role AS updated_by_role
+            COALESCE(u.full_name, 'Former or unavailable user') AS updated_by_name,
+            u.role AS updated_by_role
      FROM PATIENT_STATUS_HISTORY h
-     JOIN USERS u ON u.user_id = h.updated_by
+     LEFT JOIN USERS u ON u.user_id = h.updated_by
      WHERE h.patient_id = ?
      ORDER BY h.updated_at ASC, h.status_id ASC`,
     [patientId],
